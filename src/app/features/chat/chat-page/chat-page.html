@@ -1,0 +1,26 @@
+<main class="chat">
+  <h1 class="chat__title">Agent Chat</h1>
+
+  <section class="chat__messages" aria-label="Conversation" aria-live="polite">
+    @if (store.isEmpty()) {
+      <p class="chat__empty">No messages yet. Ask the agent something.</p>
+    } @else {
+      @for (message of store.messages(); track message.id) {
+        <article class="bubble" [class.bubble--user]="message.role === 'user'">
+          {{ message.content }}
+        </article>
+      }
+    }
+  </section>
+
+  <form class="chat__form" (submit)="send($event)">
+    <label for="prompt" class="sr-only">Your message</label>
+    <textarea
+      id="prompt"
+      rows="2"
+      placeholder="Type a message..."
+      [formControl]="prompt"
+    ></textarea>
+    <button type="submit" [disabled]="store.isStreaming()">Send</button>
+  </form>
+</main>
