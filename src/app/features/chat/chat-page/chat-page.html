@@ -1,18 +1,39 @@
 <main class="chat">
   <h1 class="chat__title">Agent Chat</h1>
 
-  <section class="chat__messages" aria-label="Conversation" aria-live="polite">
+ <section
+  #list
+  class="chat__messages"
+  aria-label="Conversation"
+  aria-live="polite"
+  (scroll)="onScroll()"
+>
     @if (store.isEmpty()) {
       <p class="chat__empty">No messages yet. Ask the agent something.</p>
     } @else {
       @for (message of store.messages(); track message.id) {
-        <article class="bubble" [class.bubble--user]="message.role === 'user'">
-          {{ message.content }}
-        </article>
+        <article
+            class="bubble"
+            [class.bubble--user]="message.role === 'user'"
+            [class.bubble--error]="message.status === 'error'"
+        >
+  @if (message.status === 'streaming' && !message.content) {
+    <span class="typing">Agent is typing…</span>
+  } @else {
+    {{ message.content }}
+  }
+  @if (message.status === 'error') {
+    <p class="bubble__error" role="alert">{{ store.error() }}</p>
+  }
+</article>
       }
     }
   </section>
-
+  @if (!pinned()) {
+    <button type="button" class="chat__jump" (click)="jumpToLatest()">
+        Jump to latest ↓
+    </button>
+    }
   <form class="chat__form" (submit)="send($event)">
     <label for="prompt" class="sr-only">Your message</label>
     <textarea

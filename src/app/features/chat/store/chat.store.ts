@@ -1,4 +1,5 @@
-import { computed } from '@angular/core';
+import { computed, inject } from '@angular/core';
+import { MockLlmService } from '../../../core/services/mock-llm';
 import {
   patchState,
   signalStore,
@@ -7,6 +8,7 @@ import {
   withState,
 } from '@ngrx/signals';
 import { ChatMessage } from '../../../core/types/chat.types';
+
 
 interface ChatState {
   messages: ChatMessage[];
@@ -90,6 +92,20 @@ export const ChatStore = signalStore(
 
     clearChat(): void {
       patchState(store, initialState);
+    },
+  })),
+  // Send prompt to the LLM and handles the streaming response
+    withMethods((store, llm = inject(MockLlmService)) => ({
+    sendPrompt(prompt: string): void {
+      store.addUserMessage(prompt);
+      const id = store.startAssistantMessage();
+
+      llm.stream(prompt, id).subscribe({
+        next: (chunk) => store.appendChunk(id, chunk.text),
+        error: () =>
+          store.failStream(id, 'The agent could not respond. Please try again.'),
+        complete: () => store.finishStream(id),
+      });
     },
   })),
 );

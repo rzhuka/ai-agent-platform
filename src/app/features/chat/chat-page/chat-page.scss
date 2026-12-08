@@ -26,6 +26,12 @@
     text-align: center;
     margin-top: 3rem;
   }
+    &__jump {
+    align-self: center;
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+  }
 
   &__form {
     display: flex;
@@ -57,6 +63,15 @@
     color: #fff;
     align-self: flex-end;
   }
+    &--error {
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+
+  &__error {
+    margin: 0;
+    font-weight: 600;
+  }
 }
 
 .sr-only {
@@ -65,4 +80,8 @@
   height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+}
+.typing {
+  color: #4b5563;
+  font-style: italic;
 }
