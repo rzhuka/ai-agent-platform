@@ -1,0 +1,87 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+
+  &__title {
+    font-size: 1.25rem;
+    margin: 0 0 1rem;
+  }
+
+  &__messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__empty {
+    color: #4b5563;
+    text-align: center;
+    margin-top: 3rem;
+  }
+    &__jump {
+    align-self: center;
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+  }
+
+  &__form {
+    display: flex;
+    gap: 0.5rem;
+    padding-top: 1rem;
+
+    textarea {
+      flex: 1;
+      padding: 0.5rem;
+      font: inherit;
+    }
+
+    button {
+      padding: 0 1.25rem;
+    }
+  }
+}
+
+.bubble {
+  max-width: 75%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  background: #e5e7eb;
+  align-self: flex-start;
+  white-space: pre-wrap;
+
+  &--user {
+    background: #1d4ed8;
+    color: #fff;
+    align-self: flex-end;
+  }
+    &--error {
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+
+  &__error {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+.typing {
+  color: #4b5563;
+  font-style: italic;
+}
