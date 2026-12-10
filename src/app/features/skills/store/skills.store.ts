@@ -11,16 +11,19 @@ import { SkillsApiService } from '../../../core/services/skills-api';
 //types
 import { AgentSkill, NewSkill } from '../../../core/types/skill.types';
 
+
 interface SkillsState {
   skills: AgentSkill[];
   lastSyncedSkills: AgentSkill[];
   error: string | null;
+  failedInput: NewSkill | null;
 }
 
 const initialState: SkillsState = {
   skills: [],
   lastSyncedSkills: [],
   error: null,
+  failedInput: null,
 };
 
 export const SkillsStore = signalStore(
@@ -34,7 +37,7 @@ export const SkillsStore = signalStore(
       () => skills().filter((s) => s.syncStatus === 'pending').length,
     ),
   })),
-  
+
   withMethods((store, api = inject(SkillsApiService)) => ({
     addSkill(input: NewSkill): void {
       const skill: AgentSkill = {
@@ -62,13 +65,22 @@ export const SkillsStore = signalStore(
                 (s) => s.syncStatus === 'pending' && s.id !== skill.id,
               ),
             ],
-            error: `Could not save "${skill.name}". Your changes were rolled back.`,
+             error: `Could not save "${skill.name}". `,
+                failedInput: input,
           })),
       });
     },
 
-    clearError(): void {
-      patchState(store, { error: null });
+     clearError(): void {
+      patchState(store, { error: null, failedInput: null });
+    },
+  })),
+    withMethods((store) => ({
+    retryLast(): void {
+      const input = store.failedInput();
+      if (!input) return;
+      patchState(store, { failedInput: null });
+      store.addSkill(input);
     },
   })),
 );

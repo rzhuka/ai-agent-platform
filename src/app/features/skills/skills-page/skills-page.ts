@@ -7,10 +7,11 @@ import {
   Validators,
 } from '@angular/forms';
 import { SkillsStore } from '../store/skills.store';
+import { Toast } from '../../../shared/ui/toast/toast';
 
 @Component({
   selector: 'app-skills-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Toast],
   templateUrl: './skills-page.html',
   styleUrl: './skills-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

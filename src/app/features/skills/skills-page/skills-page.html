@@ -1,11 +1,13 @@
 <main class="skills">
   <h1>Agent Skills</h1>
 
-  @if (store.error(); as message) {
-    <div class="toast" role="alert">
-      <span>{{ message }}</span>
-      <button type="button" (click)="store.clearError()">Dismiss</button>
-    </div>
+    @if (store.error(); as message) {
+    <app-toast
+      [message]="message"
+      actionLabel="Try again"
+      (action)="store.retryLast()"
+      (dismissed)="store.clearError()"
+    />
   }
 
   <form class="skills__form" [formGroup]="form" (ngSubmit)="save()">
