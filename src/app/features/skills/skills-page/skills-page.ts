@@ -4,10 +4,19 @@ import {
   FormControl,
   FormGroup,
   ReactiveFormsModule,
-  Validators,
+  ValidatorFn,
 } from '@angular/forms';
 import { SkillsStore } from '../store/skills.store';
+import { SKILL_PRIORITIES , SkillPriority } from '../../../core/types/skill.types';
+
 import { Toast } from '../../../shared/ui/toast/toast';
+
+const minTrimmed =
+  (min: number): ValidatorFn =>
+  (control) =>
+    String(control.value ?? '').trim().length >= min
+      ? null
+      : { minTrimmed: true };
 
 @Component({
   selector: 'app-skills-page',
@@ -18,13 +27,14 @@ import { Toast } from '../../../shared/ui/toast/toast';
 })
 export class SkillsPage {
   protected readonly store = inject(SkillsStore);
-
+  protected readonly priorities = SKILL_PRIORITIES;
   protected readonly form = new FormGroup({
     name: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required, Validators.minLength(3)],
-    }),
+  nonNullable: true,
+  validators: [minTrimmed(3)],
+}),
     enabled: new FormControl(true, { nonNullable: true }),
+    priority: new FormControl<SkillPriority>('medium', { nonNullable: true }),
     instructions: new FormArray([this.newInstruction()]),
   });
 
@@ -47,26 +57,25 @@ export class SkillsPage {
       this.form.markAllAsTouched();
       return;
     }
-    const { name, enabled, instructions } = this.form.getRawValue();
-    this.store.addSkill({
-      name: name.trim(),
-      enabled,
-      instructions: instructions
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .join('\n'),
-    });
-
+    const { name, enabled, priority, instructions } = this.form.getRawValue();
+this.store.addSkill({
+  name: name.trim(),
+  enabled,
+  priority,
+  instructions: instructions.map((line) => line.trim()).filter(Boolean),
+});
     this.form.controls.name.reset();
     this.form.controls.enabled.setValue(true);
+    this.form.controls.priority.setValue('medium')
     this.instructions.clear();
     this.addInstruction();
+     this.instructions.markAsUntouched();
   }
 
-  private newInstruction(): FormControl<string> {
-    return new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required],
-    });
-  }
+ private newInstruction(): FormControl<string> {
+  return new FormControl('', {
+    nonNullable: true,
+    validators: [minTrimmed(1)],
+  });
+}
 }
