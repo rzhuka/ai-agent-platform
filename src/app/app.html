@@ -1,5 +1,41 @@
-<nav class="nav" aria-label="Main">
-  <a routerLink="/chat" routerLinkActive="active">Chat</a>
-  <a routerLink="/skills" routerLinkActive="active">Skills</a>
-</nav>
-<router-outlet />
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="shell">
+  <aside class="shell__side">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      Agent Platform
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <a routerLink="/chat" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
+          aria-hidden="true" focusable="false">
+          <path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" />
+        </svg>
+        Chat
+      </a>
+      <a routerLink="/skills" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
+          aria-hidden="true" focusable="false">
+          <path d="M3 4h10M3 8h10M3 12h10" />
+        </svg>
+        Skills
+      </a>
+    </nav>
+
+    @if (auth.user(); as user) {
+    <div class="user">
+      <span class="user__avatar" aria-hidden="true">{{ initials(user.name) }}</span>
+      <span>
+        <strong>{{ user.name }}</strong>
+        {{ user.role }}
+      </span>
+    </div>
+    }
+  </aside>
+
+  <main id="main" class="shell__main" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>
