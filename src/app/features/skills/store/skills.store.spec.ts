@@ -8,11 +8,12 @@ describe('SkillsStore', () => {
   const api = { save: jest.fn() };
   let store: InstanceType<typeof SkillsStore>;
 
-  const newSkill = (name: string): NewSkill => ({
-    name,
-    instructions: 'Keep answers short',
-    enabled: true,
-  });
+const newSkill = (name: string): NewSkill => ({
+  name,
+  instructions: ['Keep answers short'],
+  priority: 'medium',
+  enabled: true,
+});
 
   beforeEach(() => {
     api.save.mockReset();

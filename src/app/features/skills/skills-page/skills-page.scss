@@ -67,3 +67,23 @@
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
 }
+.instructions {
+  margin: 0.4rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.field select {
+  text-transform: capitalize;
+  min-height: 44px;
+}
+.hint {
+  margin: 0.5rem 0 0;
+  color: #4b5563;
+  font-size: 0.875rem;
+}
+
+.skills__form button[type='submit']:disabled {
+  background: #e8e6df;
+  color: #5e6068;
+  cursor: not-allowed;
+}
