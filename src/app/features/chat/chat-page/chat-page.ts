@@ -21,7 +21,22 @@ import { ChatStore } from '../store/chat.store';
 export class ChatPage {
   protected readonly store = inject(ChatStore);
   protected readonly prompt = new FormControl('', { nonNullable: true });
+  protected readonly suggestions = [
+    { text: "Summarize last week's support tickets", tag: 'Analysis' },
+    { text: 'Draft a weekly status report', tag: 'Report' },
+    { text: 'What can you do for me?', tag: 'Help' },
+  ] as const;
 
+protected ask(text: string): void {
+  this.pinned.set(true);
+  this.store.sendPrompt(text);
+}
+
+protected onEnter(event: Event): void {
+  if (!(event as KeyboardEvent).shiftKey) {
+    this.send(event);
+  }
+}
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
   // equal to useState
   protected readonly pinned = signal(true);

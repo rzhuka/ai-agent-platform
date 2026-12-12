@@ -1,47 +1,61 @@
-<main class="chat">
-  <h1 class="chat__title">Agent Chat</h1>
+<div class="chat">
+  <header class="chat__top">
+    <h1>Agent Chat</h1>
+  </header>
 
- <section
-  #list
-  class="chat__messages"
-  aria-label="Conversation"
-  aria-live="polite"
-  (scroll)="onScroll()"
->
-    @if (store.isEmpty()) {
-      <p class="chat__empty">No messages yet. Ask the agent something.</p>
-    } @else {
+  <section #list class="chat__thread" aria-label="Conversation" aria-live="polite"
+    [attr.aria-busy]="store.isStreaming()" (scroll)="onScroll()">
+    <div class="chat__col">
+      @if (store.isEmpty()) {
+      <div class="empty">
+        <h2>What should the agent work on?</h2>
+        <p>Ask a question, generate a report or start an automated task.</p>
+        <ul class="empty__list">
+          @for (s of suggestions; track s.text) {
+          <li>
+            <button type="button" class="suggestion" (click)="ask(s.text)">
+              {{ s.text }}
+              <span><small>{{ s.tag }}</small> →</span>
+            </button>
+          </li>
+          }
+        </ul>
+      </div>
+      } @else {
       @for (message of store.messages(); track message.id) {
-        <article
-            class="bubble"
-            [class.bubble--user]="message.role === 'user'"
-            [class.bubble--error]="message.status === 'error'"
-        >
-  @if (message.status === 'streaming' && !message.content) {
-    <span class="typing">Agent is typing…</span>
-  } @else {
-    {{ message.content }}
-  }
-  @if (message.status === 'error') {
-    <p class="bubble__error" role="alert">{{ store.error() }}</p>
-  }
-</article>
+      <article class="message" [class.message--user]="message.role === 'user'">
+        <p class="message__who">{{ message.role === 'user' ? 'You' : 'Agent' }}</p>
+        @if (message.status === 'streaming' && !message.content) {
+        <p class="message__body message__typing" role="status">Agent is typing…</p>
+        } @else {
+        <p class="message__body">{{ message.content }}</p>
+        }
+        @if (message.status === 'error') {
+        <p class="message__error" role="alert">{{ store.error() }}</p>
+        }
+      </article>
       }
-    }
+      }
+    </div>
   </section>
+
   @if (!pinned()) {
-    <button type="button" class="chat__jump" (click)="jumpToLatest()">
-        Jump to latest ↓
+  <div class="chat__jump">
+    <button type="button" class="secondary" (click)="jumpToLatest()">
+      ↓ Jump to latest
     </button>
-    }
-  <form class="chat__form" (submit)="send($event)">
-    <label for="prompt" class="sr-only">Your message</label>
-    <textarea
-      id="prompt"
-      rows="2"
-      placeholder="Type a message..."
-      [formControl]="prompt"
-    ></textarea>
-    <button type="submit" [disabled]="store.isStreaming()">Send</button>
+  </div>
+  }
+
+  <form class="composer" (submit)="send($event)">
+    <div class="chat__col">
+      <div class="composer__box">
+        <label for="prompt" class="sr-only">Your message</label>
+        <textarea id="prompt" rows="1" placeholder="Message the agent" [formControl]="prompt"
+          (keydown.enter)="onEnter($event)"></textarea>
+        <button type="submit" [disabled]="store.isStreaming()">Send</button>
+      </div>
+      <p class="composer__hint">Enter to send · Shift+Enter for a new line</p>
+    </div>
   </form>
-</main>
+</div>
