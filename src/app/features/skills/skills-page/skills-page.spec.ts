@@ -1,6 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { SkillsPage } from './skills-page';
+import { provideTranslateService } from '@ngx-translate/core';
+
+await TestBed.configureTestingModule({
+  imports: [SkillsPage], 
+  providers: [provideTranslateService()],
+}).compileComponents();
 
 describe('SkillsPage', () => {
   let component: SkillsPage;
