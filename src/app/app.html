@@ -1,26 +1,34 @@
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#main">{{ 'nav.skip' | translate }}</a>
 
 <div class="shell">
   <aside class="shell__side">
+    <div class="lang-switch" role="group" [attr.aria-label]="'nav.language' | translate">
+      @for (lang of languages; track lang) {
+      <button type="button" class="lang-tag" [class.active]="currentLang() === lang" [lang]="lang"
+        [attr.aria-pressed]="currentLang() === lang" (click)="setLanguage(lang)">
+        {{ lang.toUpperCase() }}
+      </button>
+      }
+    </div>
     <div class="brand">
       <span class="brand__mark" aria-hidden="true"></span>
-      Agent Platform
+      {{ 'nav.brand' | translate }}
     </div>
 
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" [attr.aria-label]="'nav.main' | translate">
       <a routerLink="/chat" routerLinkActive="active" ariaCurrentWhenActive="page">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
           aria-hidden="true" focusable="false">
           <path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" />
         </svg>
-        Chat
+        {{ 'nav.chat' | translate }}
       </a>
       <a routerLink="/skills" routerLinkActive="active" ariaCurrentWhenActive="page">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"
           aria-hidden="true" focusable="false">
           <path d="M3 4h10M3 8h10M3 12h10" />
         </svg>
-        Skills
+        {{ 'nav.skills' | translate }}
       </a>
     </nav>
 
@@ -29,7 +37,7 @@
       <span class="user__avatar" aria-hidden="true">{{ initials(user.name) }}</span>
       <span>
         <strong>{{ user.name }}</strong>
-        {{ user.role }}
+        {{ ('roles.' + user.role) | translate }}
       </span>
     </div>
     }

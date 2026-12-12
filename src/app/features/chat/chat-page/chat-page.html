@@ -1,21 +1,21 @@
 <div class="chat">
   <header class="chat__top">
-    <h1>Agent Chat</h1>
+    <h1>{{ 'chat.title' | translate }}</h1>
   </header>
 
-  <section #list class="chat__thread" aria-label="Conversation" aria-live="polite"
+  <section #list class="chat__thread" [attr.aria-label]="'chat.conversation' | translate" aria-live="polite"
     [attr.aria-busy]="store.isStreaming()" (scroll)="onScroll()">
     <div class="chat__col">
       @if (store.isEmpty()) {
       <div class="empty">
-        <h2>What should the agent work on?</h2>
-        <p>Ask a question, generate a report or start an automated task.</p>
+        <h2>{{ 'chat.emptyTitle' | translate }}</h2>
+        <p>{{ 'chat.emptySubtitle' | translate }}</p>
         <ul class="empty__list">
           @for (s of suggestions; track s.text) {
           <li>
             <button type="button" class="suggestion" (click)="ask(s.text)">
-              {{ s.text }}
-              <span><small>{{ s.tag }}</small> →</span>
+              {{ s.text | translate }}
+              <span><small>{{ s.tag | translate }}</small> →</span>
             </button>
           </li>
           }
@@ -24,9 +24,9 @@
       } @else {
       @for (message of store.messages(); track message.id) {
       <article class="message" [class.message--user]="message.role === 'user'">
-        <p class="message__who">{{ message.role === 'user' ? 'You' : 'Agent' }}</p>
+        <p class="message__who">{{ (message.role === 'user' ? 'chat.you' : 'chat.agent') | translate }}</p>
         @if (message.status === 'streaming' && !message.content) {
-        <p class="message__body message__typing" role="status">Agent is typing…</p>
+        <p class="message__body message__typing" role="status">{{ 'chat.typing' | translate }}</p>
         } @else {
         <p class="message__body">{{ message.content }}</p>
         }
@@ -42,7 +42,7 @@
   @if (!pinned()) {
   <div class="chat__jump">
     <button type="button" class="secondary" (click)="jumpToLatest()">
-      ↓ Jump to latest
+      ↓ {{ 'chat.jumpToLatest' | translate }}
     </button>
   </div>
   }
@@ -50,12 +50,12 @@
   <form class="composer" (submit)="send($event)">
     <div class="chat__col">
       <div class="composer__box">
-        <label for="prompt" class="sr-only">Your message</label>
-        <textarea id="prompt" rows="1" placeholder="Message the agent" [formControl]="prompt"
+        <label for="prompt" class="sr-only">{{ 'chat.yourMessage' | translate }}</label>
+        <textarea id="prompt" rows="1" [placeholder]="'chat.placeholder' | translate" [formControl]="prompt"
           (keydown.enter)="onEnter($event)"></textarea>
-        <button type="submit" [disabled]="store.isStreaming()">Send</button>
+        <button type="submit" [disabled]="store.isStreaming()">{{ 'chat.send' | translate }}</button>
       </div>
-      <p class="composer__hint">Enter to send · Shift+Enter for a new line</p>
+      <p class="composer__hint">{{ 'chat.inputHint' | translate }}</p>
     </div>
   </form>
 </div>

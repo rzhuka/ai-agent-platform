@@ -131,3 +131,52 @@
     display: none;
   }
 }
+.lang-switch {
+  position: fixed;
+  top: 16px;
+  right: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.lang-tag {
+  min-width: 0;
+  min-height: 24px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: #4a4d56;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: transparent;
+    color: #17181a;
+    text-decoration: underline;
+  }
+
+  &.active {
+    color: #17181a;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+}
+
+@media (max-width: 768px) {
+  .lang-switch {
+    position: static;
+    justify-content: flex-end;
+    padding: 8px 16px 0;
+  }
+}

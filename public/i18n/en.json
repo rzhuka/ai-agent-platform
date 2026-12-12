@@ -1,0 +1,60 @@
+{
+  "nav": {
+    "brand": "Agent Platform",
+    "chat": "Chat",
+    "skills": "Skills",
+    "skip": "Skip to main content",
+"main": "Main",
+"language": "Language"
+  },
+"skills": {
+  "title": "Agent Skills",
+  "name": "Skill name",
+  "priority": "Priority",
+  "instructions": "Instructions",
+  "remove": "Remove",
+  "addInstruction": "Add instruction",
+  "enabled": "Enabled",
+  "save": "Save skill",
+  "hint": "Requirements: the skill name must have at least 3 characters, and instructions cannot be empty.",
+  "listTitle": "Your skills",
+  "empty": "No skills yet. Add one above.",
+  "savedSkillsLabel": "Saved skills",
+  "nameError": "Enter a name with at least 3 characters.",
+  "instructionLabel": "Instruction {{number}}",
+  "instructionError": "Fill in this instruction or remove it.",
+  "removeInstruction": "Remove instruction {{number}}",
+  "priorityMeta": "{{priority}} priority",
+  "tryAgain": "Try again",
+  "srSaving": "Saving skill…",
+  "srAllSaved": "All skills saved",
+  "priorities": { "low": "Low", "medium": "Medium", "high": "High" },
+  "status": { "pending": "Saving…", "synced": "Saved", "failed": "Failed to save" }
+},
+"chat": {
+  "title": "Agent Chat",
+  "conversation": "Conversation",
+  "emptyTitle": "What should the agent work on?",
+  "emptySubtitle": "Ask a question, generate a report or start an automated task.",
+  "you": "You",
+  "agent": "Agent",
+  "typing": "Agent is typing…",
+  "jumpToLatest": "Jump to latest",
+  "yourMessage": "Your message",
+  "placeholder": "Message the agent",
+  "send": "Send",
+  "inputHint": "Enter to send · Shift+Enter for a new line",
+  "suggestions": {
+    "summarize": { "text": "Summarize last week's support tickets", "tag": "Analysis" },
+    "status": { "text": "Draft a weekly status report", "tag": "Report" },
+    "capabilities": { "text": "What can you do for me?", "tag": "Help" }
+  }
+},
+"unauthorized": {
+  "title": "You don't have access to this page",
+  "message": "Your account doesn't have permission to open the Skills page. If you think this is a mistake, please contact an administrator.",
+  "back": "Back to chat"
+},
+  "toast": { "dismiss": "Dismiss notification" },
+  "roles": { "admin": "admin", "viewer": "viewer" }
+}
