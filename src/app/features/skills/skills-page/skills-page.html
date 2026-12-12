@@ -30,7 +30,8 @@
                     Instruction {{ i + 1 }}
                 </label>
                 <input [id]="'instruction-' + i" type="text" [formControl]="line" />
-                <button type="button" (click)="removeInstruction(i)" [disabled]="instructions.length === 1">
+                <button type="button" class="secondary" (click)="removeInstruction(i)"
+                    [disabled]="instructions.length === 1">
                     Remove
                 </button>
             </div>
@@ -38,7 +39,7 @@
             @if (instructions.touched && instructions.invalid) {
             <p class="field__error">Fill in or remove empty instructions.</p>
             }
-            <button type="button" (click)="addInstruction()">+ Add instruction</button>
+            <button type="button" class="secondary" (click)="addInstruction()">+ Add instruction</button>
         </fieldset>
 
         <label class="check">
@@ -66,10 +67,10 @@
             @for (skill of store.skills(); track skill.id) {
             <li class="card">
                 <strong>{{ skill.name }}</strong>
-                <span class="status">
-                    {{ skill.priority }} priority ·
+                <span class="status" [class.status--pending]="skill.syncStatus === 'pending'">
                     {{ skill.syncStatus === 'pending' ? 'Saving…' : 'Saved' }}
                 </span>
+                <p class="meta">{{ skill.priority }} priority</p>
                 <ul class="instructions">
                     @for (line of skill.instructions; track $index) {
                     <li>{{ line }}</li>
