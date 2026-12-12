@@ -1,15 +1,16 @@
 <main class="skills">
     <h1>Agent Skills</h1>
-
+    <p class="sr-only" role="status">
+        @if (store.pendingCount() > 0) { Saving skill… } @else if (store.skills().length > 0) { All skills saved }
+    </p>
     @if (store.error(); as message) {
-    <app-toast [message]="message" actionLabel="Try again" (action)="store.retryLast()"
-        (dismissed)="store.clearError()" />
+    <app-toast [message]="message" actionLabel="Try again" (action)="store.retryLast()" (dismissed)="dismissToast()" />
     }
 
     <form class="skills__form" [formGroup]="form" (ngSubmit)="save()">
         <div class="field">
             <label for="skill-name">Skill name</label>
-            <input id="skill-name" type="text" formControlName="name" />
+            <input id="skill-name" #nameInput type="text" formControlName="name" />
             @if (form.controls.name.touched && form.controls.name.invalid) {
             <p class="field__error">Enter a name with at least 3 characters.</p>
             }
@@ -26,20 +27,29 @@
             <legend>Instructions</legend>
             @for (line of instructions.controls; track line; let i = $index) {
             <div class="line">
-                <label [for]="'instruction-' + i" class="sr-only">
-                    Instruction {{ i + 1 }}
-                </label>
-                <input [id]="'instruction-' + i" type="text" [formControl]="line" />
+                <div class="line__input">
+                    <label [for]="'instruction-' + i" class="sr-only">
+                        Instruction {{ i + 1 }}
+                    </label>
+                    <input [id]="'instruction-' + i" type="text" [formControl]="line"
+                        [attr.aria-invalid]="line.touched && line.invalid" [attr.aria-describedby]="
+            line.touched && line.invalid ? 'instruction-error-' + i : null
+          " />
+                    @if (line.touched && line.invalid) {
+                    <p class="field__error" [id]="'instruction-error-' + i">
+                        Fill in this instruction or remove it.
+                    </p>
+                    }
+                </div>
                 <button type="button" class="secondary" (click)="removeInstruction(i)"
-                    [disabled]="instructions.length === 1">
+                    [disabled]="instructions.length === 1" [attr.aria-label]="'Remove instruction ' + (i + 1)">
                     Remove
                 </button>
             </div>
             }
-            @if (instructions.touched && instructions.invalid) {
-            <p class="field__error">Fill in or remove empty instructions.</p>
-            }
-            <button type="button" class="secondary" (click)="addInstruction()">+ Add instruction</button>
+            <button type="button" class="secondary" (click)="addInstruction()">
+                + Add instruction
+            </button>
         </fieldset>
 
         <label class="check">

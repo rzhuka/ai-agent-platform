@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  inject,
+  viewChild,
+} from '@angular/core';
 import {
   FormArray,
   FormControl,
@@ -37,6 +43,8 @@ export class SkillsPage {
     priority: new FormControl<SkillPriority>('medium', { nonNullable: true }),
     instructions: new FormArray([this.newInstruction()]),
   });
+private readonly nameInput =
+  viewChild.required<ElementRef<HTMLInputElement>>('nameInput');
 
   protected get instructions(): FormArray<FormControl<string>> {
     return this.form.controls.instructions;
@@ -51,12 +59,16 @@ export class SkillsPage {
       this.instructions.removeAt(index);
     }
   }
-
+protected dismissToast(): void {
+  this.store.clearError();
+  this.nameInput().nativeElement.focus();
+}
   protected save(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
+    
     const { name, enabled, priority, instructions } = this.form.getRawValue();
 this.store.addSkill({
   name: name.trim(),
