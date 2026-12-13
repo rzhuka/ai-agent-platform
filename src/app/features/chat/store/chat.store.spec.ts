@@ -23,14 +23,19 @@ describe('ChatStore', () => {
     });
     store = TestBed.inject(ChatStore);
   });
-// streaming state
+
+  // streaming state
   it('streaming: adds the user message and an empty reply, and starts streaming', () => {
+    expect(store.isEmpty()).toBe(true);
+
     store.sendPrompt('hi');
 
+    expect(store.isEmpty()).toBe(false);
     expect(store.messages()).toHaveLength(2);
     expect(store.isStreaming()).toBe(true);
   });
-// completed state
+
+  // completed state
   it('completed: adds each chunk to the reply and stops streaming at the end', () => {
     store.sendPrompt('hi');
     stream$.next(chunk('Hello'));

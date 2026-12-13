@@ -57,4 +57,22 @@ const newSkill = (name: string): NewSkill => ({
     expect(store.pendingCount()).toBe(0);
     expect(store.error()).not.toBeNull();
   });
+    // rollback keeps what the server confirmed
+  it('rollback: keeps the skills the server already confirmed', () => {
+    const first$ = new Subject<AgentSkill>();
+    const second$ = new Subject<AgentSkill>();
+    api.save.mockReturnValueOnce(first$).mockReturnValueOnce(second$);
+
+    store.addSkill(newSkill('Summarize'));
+    const sent: AgentSkill = api.save.mock.calls[0][0];
+    first$.next({ ...sent, syncStatus: 'synced' });
+    first$.complete();
+
+    store.addSkill(newSkill('this will fail'));
+    second$.error(new Error('rejected'));
+
+    expect(store.skills()).toHaveLength(1);
+    expect(store.skills()[0].name).toBe('Summarize');
+    expect(store.pendingCount()).toBe(0);
+  });
 });
