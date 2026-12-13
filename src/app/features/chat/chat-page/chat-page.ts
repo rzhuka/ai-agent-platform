@@ -9,10 +9,11 @@ import {
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ChatStore } from '../store/chat.store';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-chat-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './chat-page.html',
   styleUrl: './chat-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,16 +21,18 @@ import { ChatStore } from '../store/chat.store';
 
 export class ChatPage {
   protected readonly store = inject(ChatStore);
+  protected readonly translate = inject(TranslateService);
   protected readonly prompt = new FormControl('', { nonNullable: true });
-  protected readonly suggestions = [
-    { text: "Summarize last week's support tickets", tag: 'Analysis' },
-    { text: 'Draft a weekly status report', tag: 'Report' },
-    { text: 'What can you do for me?', tag: 'Help' },
-  ] as const;
+ readonly suggestions = [
+  { text: 'chat.suggestions.summarize.text', tag: 'chat.suggestions.summarize.tag' },
+  { text: 'chat.suggestions.status.text', tag: 'chat.suggestions.status.tag' },
+  { text: 'chat.suggestions.capabilities.text', tag: 'chat.suggestions.capabilities.tag' },
+];
 
 protected ask(text: string): void {
+  const textTranslated = this.translate.instant(text);
   this.pinned.set(true);
-  this.store.sendPrompt(text);
+  this.store.sendPrompt(textTranslated);
 }
 
 protected onEnter(event: Event): void {

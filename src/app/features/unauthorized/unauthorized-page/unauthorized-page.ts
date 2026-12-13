@@ -6,10 +6,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-unauthorized-page',
-  imports: [RouterLink],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './unauthorized-page.html',
   styleUrl: './unauthorized-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

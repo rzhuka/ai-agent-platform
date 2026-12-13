@@ -14,6 +14,7 @@ import {
 } from '@angular/forms';
 import { SkillsStore } from '../store/skills.store';
 import { SKILL_PRIORITIES , SkillPriority } from '../../../core/types/skill.types';
+import { TranslatePipe } from '@ngx-translate/core';
 
 import { Toast } from '../../../shared/ui/toast/toast';
 
@@ -26,7 +27,7 @@ const minTrimmed =
 
 @Component({
   selector: 'app-skills-page',
-  imports: [ReactiveFormsModule, Toast],
+  imports: [ReactiveFormsModule, Toast, TranslatePipe],
   templateUrl: './skills-page.html',
   styleUrl: './skills-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

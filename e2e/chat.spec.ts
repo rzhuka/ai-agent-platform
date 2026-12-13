@@ -12,7 +12,7 @@ test('sends a message and shows the reply', async ({ page }) => {
 test('opens the Skills page', async ({ page }) => {
   await page.goto('/chat');
 
-  await page.getByRole('link', { name: 'Skills' }).click();
+  await page.getByRole('link', { name: 'Skills', exact: true }).click();
 
   await expect(page.getByRole('heading', { name: 'Agent Skills' })).toBeVisible();
 });

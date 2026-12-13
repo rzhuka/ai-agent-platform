@@ -1,35 +1,37 @@
 <main class="skills">
-    <h1>Agent Skills</h1>
+    <h1>{{ 'skills.title' | translate }}</h1>
     <p class="sr-only" role="status">
-        @if (store.pendingCount() > 0) { Saving skill… } @else if (store.skills().length > 0) { All skills saved }
+        @if (store.pendingCount() > 0) { {{ 'skills.srSaving' | translate }} } @else if (store.skills().length > 0) { {{
+        'skills.srAllSaved' | translate }} }
     </p>
     @if (store.error(); as message) {
-    <app-toast [message]="message" actionLabel="Try again" (action)="store.retryLast()" (dismissed)="dismissToast()" />
+    <app-toast [message]="message" [actionLabel]="'skills.tryAgain' | translate" (action)="store.retryLast()"
+        (dismissed)="dismissToast()" />
     }
 
     <form class="skills__form" [formGroup]="form" (ngSubmit)="save()">
         <div class="field">
-            <label for="skill-name">Skill name</label>
+            <label for="skill-name">{{ 'skills.name' | translate }}</label>
             <input id="skill-name" #nameInput type="text" formControlName="name" />
             @if (form.controls.name.touched && form.controls.name.invalid) {
-            <p class="field__error">Enter a name with at least 3 characters.</p>
+            <p class="field__error">{{ 'skills.nameError' | translate }}</p>
             }
         </div>
         <div class="field">
-            <label for="skill-priority">Priority</label>
+            <label for="skill-priority">{{ 'skills.priority' | translate }}</label>
             <select id="skill-priority" formControlName="priority">
                 @for (p of priorities; track p) {
-                <option [value]="p">{{ p }}</option>
+                <option [value]="p">{{ ('skills.priorities.' + p) | translate }}</option>
                 }
             </select>
         </div>
         <fieldset class="field">
-            <legend>Instructions</legend>
+            <legend>{{ 'skills.instructions' | translate }}</legend>
             @for (line of instructions.controls; track line; let i = $index) {
             <div class="line">
                 <div class="line__input">
                     <label [for]="'instruction-' + i" class="sr-only">
-                        Instruction {{ i + 1 }}
+                        {{ 'skills.instructionLabel' | translate: { number: i + 1 } }}
                     </label>
                     <input [id]="'instruction-' + i" type="text" [formControl]="line"
                         [attr.aria-invalid]="line.touched && line.invalid" [attr.aria-describedby]="
@@ -37,50 +39,53 @@
           " />
                     @if (line.touched && line.invalid) {
                     <p class="field__error" [id]="'instruction-error-' + i">
-                        Fill in this instruction or remove it.
+                        {{ 'skills.instructionError' | translate }}
                     </p>
                     }
                 </div>
                 <button type="button" class="secondary" (click)="removeInstruction(i)"
-                    [disabled]="instructions.length === 1" [attr.aria-label]="'Remove instruction ' + (i + 1)">
-                    Remove
+                    [disabled]="instructions.length === 1"
+                    [attr.aria-label]="'skills.removeInstruction' | translate: { number: i + 1 }">
+                    {{ 'skills.remove' | translate }}
                 </button>
             </div>
             }
             <button type="button" class="secondary" (click)="addInstruction()">
-                + Add instruction
+                + {{ 'skills.addInstruction' | translate }}
             </button>
         </fieldset>
 
         <label class="check">
             <input type="checkbox" formControlName="enabled" />
-            Enabled
+            {{ 'skills.enabled' | translate }}
         </label>
 
         <button type="submit" [disabled]="form.invalid" aria-describedby="save-hint">
-            Save skill
+            {{ 'skills.save' | translate }}
         </button>
         @if (form.invalid) {
         <p id="save-hint" class="hint">
-            To save, enter a name with at least 3 characters and fill in or remove
-            every empty instruction.
+            {{ 'skills.hint' | translate }}
         </p>
         }
     </form>
 
-    <section aria-label="Saved skills">
-        <h2>Your skills</h2>
+    <section [attr.aria-label]="'skills.savedSkillsLabel' | translate">
+        <h2>{{ 'skills.listTitle' | translate }}</h2>
         @if (store.skills().length === 0) {
-        <p>No skills yet. Add one above.</p>
+        <p>{{ 'skills.empty' | translate }}</p>
         } @else {
         <ul class="list">
             @for (skill of store.skills(); track skill.id) {
             <li class="card">
                 <strong>{{ skill.name }}</strong>
                 <span class="status" [class.status--pending]="skill.syncStatus === 'pending'">
-                    {{ skill.syncStatus === 'pending' ? 'Saving…' : 'Saved' }}
+                    {{ ('skills.status.' + skill.syncStatus) | translate }}
                 </span>
-                <p class="meta">{{ skill.priority }} priority</p>
+                <p class="meta">
+                    {{ 'skills.priorityMeta' | translate: { priority: ('skills.priorities.' + skill.priority) |
+                    translate } }}
+                </p>
                 <ul class="instructions">
                     @for (line of skill.instructions; track $index) {
                     <li>{{ line }}</li>

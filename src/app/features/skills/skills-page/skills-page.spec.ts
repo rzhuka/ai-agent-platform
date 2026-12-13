@@ -1,22 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideTranslateService } from '@ngx-translate/core';
 import { SkillsPage } from './skills-page';
 
 describe('SkillsPage', () => {
-  let component: SkillsPage;
   let fixture: ComponentFixture<SkillsPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SkillsPage],
+      providers: [provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SkillsPage);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

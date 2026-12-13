@@ -1,8 +1,5 @@
 <main class="unauthorized">
-  <h1 #heading tabindex="-1">You don't have access to this page</h1>
-  <p>
-    Your account doesn't have permission to open the Skills page. If you think
-    this is a mistake, please contact an administrator.
-  </p>
-  <a class="unauthorized__action" routerLink="/chat">Back to chat</a>
+  <h1 #heading tabindex="-1">{{ 'unauthorized.title' | translate }}</h1>
+  <p>{{ 'unauthorized.message' | translate }}</p>
+  <a class="unauthorized__action" routerLink="/chat">{{ 'unauthorized.back' | translate }}</a>
 </main>
