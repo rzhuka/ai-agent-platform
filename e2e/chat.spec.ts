@@ -9,10 +9,12 @@ test('sends a message and shows the reply', async ({ page }) => {
   await expect(page.getByText('You asked: "hello"')).toBeVisible();
 });
 
-test('opens the Skills page', async ({ page }) => {
+test('switches between the Chat and Skills screens', async ({ page }) => {
   await page.goto('/chat');
 
   await page.getByRole('link', { name: 'Skills', exact: true }).click();
-
   await expect(page.getByRole('heading', { name: 'Agent Skills' })).toBeVisible();
+
+  await page.getByRole('link', { name: 'Chat', exact: true }).click();
+  await expect(page.getByLabel('Your message')).toBeVisible();
 });
